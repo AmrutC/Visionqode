@@ -36,7 +36,7 @@ const organization = {
   email: site.email,
   telephone: site.phone.replace(/\s/g, ''),
   address: { '@type': 'PostalAddress', addressLocality: site.address.locality, addressRegion: site.address.region, addressCountry: site.address.country },
-  founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.role },
+  founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.role, image: `${site.url}/director.jpg` },
   areaServed: 'IN',
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: site.phone.replace(/\s/g, ''), email: site.email, availableLanguage: ['en', 'hi', 'mr'] }],
   ...(socials.length ? { sameAs: socials } : {}),

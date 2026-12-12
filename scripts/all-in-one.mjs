@@ -19,6 +19,7 @@ for (const f of walk(dist).filter((f) => f.endsWith('.html'))) {
     return `<style>${css}</style>`;
   });
   html = html.replace(/<script type="module" src="(\/_astro\/[^"]+\.js)"><\/script>/g, (_, s) => `<script type="module">${read(s).toString('utf8')}</script>`);
+  html = html.replace(/src="(\/[^"]+\.(webp|jpg|png))"/g, (_, s, ext) => `src="data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${read(s).toString('base64')}"`);
   html = html.replace(/<link rel="(canonical|icon|apple-touch-icon|sitemap)"[^>]*>/g, '').replace('@view-transition{navigation:auto}', '');
   html = html.replace('</head>', '<!--SHARED--></head>');
   let route = '/' + path.relative(dist, f).replace(/\\/g, '/').replace(/\.html$/, ''); if (route === '/index') route = '/';

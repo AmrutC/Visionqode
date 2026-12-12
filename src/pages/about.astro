@@ -31,6 +31,7 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
   <section class="section band" data-theme="navy">
     <div class="container lead">
       <div class="lead__card reveal">
+        <img class="lead__photo" src="/director.webp" alt={`${site.founder.name}, ${site.founder.role} of ${site.legalName}`} width="472" height="590" loading="lazy" decoding="async" />
         <p class="label-s text-muted">Leadership</p>
         <h2 class="display-l">{site.founder.name}</h2>
         <p class="heading-s text-secondary">{site.founder.role}</p>
@@ -84,6 +85,7 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
   @media (min-width: 900px) { .lead { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-9); } }
   .band { background: var(--grad-navy); }
   .lead__card { display: grid; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--border-default); border-radius: var(--radius-md); align-content: start; background: rgba(255,255,255,.06); }
+  .lead__photo { width: 140px; height: 140px; border-radius: 24px; object-fit: cover; object-position: 50% 14%; background: #fff; box-shadow: 0 0 0 2px var(--gold-600); margin-bottom: var(--space-2); }
   .lead__creds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-2); }
   .lead__creds li { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.82); }
   .lead__facts a { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }

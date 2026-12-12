@@ -4,7 +4,6 @@ import Icon from './Icon.astro';
 interface Props { details?: boolean; }
 const { details = true } = Astro.props;
 const f = site.founder;
-const initials = f.name.split(' ').map((w) => w[0]).join('');
 ---
 <section class="section band dnote" data-theme="navy" data-nav-dark data-zone aria-labelledby="dnote-title">
   <div class="aurora aurora--soft" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -16,12 +15,13 @@ const initials = f.name.split(' ').map((w) => w[0]).join('');
         {f.message.map((m, i) => <p class={i === 0 ? 'dnote__lead' : 'body-l'}>{m}</p>)}
       </blockquote>
       <figcaption class="dnote__sign reveal">
-        <span class="dnote__avatar" aria-hidden="true">{initials}</span>
+        <img class="dnote__avatar" src="/director.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
         <span><strong class="heading-s">{f.name}</strong><span class="body-s text-secondary">{f.role}, {site.legalName}</span></span>
       </figcaption>
     </figure>
     {details && (
       <aside class="dnote__card reveal" aria-label={`About ${f.name}`}>
+        <img class="dnote__photo" src="/director.webp" alt={`${f.name}, ${f.role} of ${site.legalName}`} width="472" height="590" loading="lazy" decoding="async" />
         <p class="label-s text-muted">About the Director</p>
         <h3 class="heading-m">{f.name}</h3>
         <p class="body-s text-secondary">{f.bio[0]}</p>
@@ -46,7 +46,8 @@ const initials = f.name.split(' ').map((w) => w[0]).join('');
   blockquote .body-l { color: rgba(255,255,255,.78); max-width: 62ch; }
   .dnote__sign { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-2); }
   .dnote__sign > span:last-child { display: grid; gap: 2px; }
-  .dnote__avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gold-600); color: var(--ink-900); font-family: var(--font-display); font-weight: 800; box-shadow: 0 0 0 6px rgba(212,172,92,.16); }
+  .dnote__avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: #fff; box-shadow: 0 0 0 2px var(--gold-600), 0 0 0 7px rgba(212,172,92,.16); }
+  .dnote__photo { width: 100%; height: auto; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 50% 12%; border-radius: var(--radius-md); background: #fff; }
   .dnote__card { display: grid; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-lg); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); }
   .dnote__creds { display: grid; gap: 8px; padding-block: var(--space-3); border-block: 1px solid rgba(255,255,255,.12); }
   .dnote__creds li { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; color: rgba(255,255,255,.85); }

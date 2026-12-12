@@ -24,6 +24,8 @@ html = html.replace(/<script type="module" src="(\/_astro\/[^"]+\.js)"><\/script
 // 3. inline favicon + touch icon + OG stays absolute
 html = html.replace('href="/favicon.svg"', `href="data:image/svg+xml;base64,${read('/favicon.svg').toString('base64')}"`);
 html = html.replace('href="/apple-touch-icon.png"', `href="data:image/png;base64,${read('/apple-touch-icon.png').toString('base64')}"`);
+// 3b. inline images
+html = html.replace(/src="(\/[^"]+\.(webp|jpg|png))"/g, (_, s, ext) => `src="data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${read(s).toString('base64')}"`);
 // 4. make inner links absolute to the live domain so the single file still navigates
 html = html.replace(/href="\/(?!\/)([^"#]*)"/g, (m, p) => p.startsWith('_astro') ? m : `href="https://www.visionqode.com/${p}"`);
 fs.mkdirSync('dist-single', { recursive: true });

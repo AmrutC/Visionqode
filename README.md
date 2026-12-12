@@ -79,7 +79,7 @@ Form fields: name, work email, company (optional), need, budget range (optional)
 Anything marked with a dashed amber outline (`class="needs-approval"`) is a placeholder. The previous site carried claims that could not be verified (50+ products, 12+ industries, case-study percentages, anonymous testimonials) — these were **removed**, not restyled. To publish:
 
 1. **Work / case studies** (`src/pages/work.astro`) — client names, screenshots, verified outcomes. Page is `noindex` until done.
-2. **About** — founding year, team size, CIN/GSTIN; Director's photo. (Bio and message are in; the message was drafted for the Director to edit.)
+2. **About** — founding year, team size, CIN/GSTIN. (Director's photo, bio and message are in; the message was drafted for the Director to edit.)
 3. **Contact** — street address, business hours.
 4. **Footer** — LinkedIn / Instagram / X URLs in `src/data/site.ts` (`social`).
 5. **Insights** — first articles; page is `noindex` until one is published.
