@@ -1,7 +1,9 @@
 // Builds dist-single/index.html: the homepage as ONE self-contained HTML file
 // (stylesheets, scripts and latin font files inlined). Run after `npm run build`.
 import fs from 'node:fs'; import path from 'node:path';
-const dist = 'dist'; let html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Usage: node scripts/single-file.mjs [page]   e.g. `clients` → dist-single/clients.html with links to sibling .html files
+const page = process.argv[2] || 'index';
+const dist = 'dist'; let html = fs.readFileSync(path.join(dist, page + '.html'), 'utf8');
 const read = (p) => fs.readFileSync(path.join(dist, p.replace(/^\//, '')));
 // 1. inline stylesheets
 html = html.replace(/<link rel="stylesheet" href="(\/_astro\/[^"]+\.css)"[^>]*>/g, (_, href) => {
@@ -27,7 +29,9 @@ html = html.replace('href="/apple-touch-icon.png"', `href="data:image/png;base64
 // 3b. inline images
 html = html.replace(/src="(\/[^"]+\.(webp|jpg|png))"/g, (_, s, ext) => `src="data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${read(s).toString('base64')}"`);
 // 4. make inner links absolute to the live domain so the single file still navigates
-html = html.replace(/href="\/(?!\/)([^"#]*)"/g, (m, p) => p.startsWith('_astro') ? m : `href="https://www.visionqode.com/${p}"`);
+if (page === 'index') html = html.replace(/href="\/(?!\/)([^"#]*)"/g, (m, p) => p.startsWith('_astro') ? m : `href="https://www.visionqode.com/${p}"`);
+else html = html.replace(/<link rel="(canonical|sitemap)"[^>]*>/g, '').replace(/href="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (m, p, h = '') => p === '' ? `href="index.html${h}"` : /\.[a-z0-9]+$/i.test(p) ? `href="${p}${h}"` : `href="${p}.html${h}"`);
 fs.mkdirSync('dist-single', { recursive: true });
-fs.writeFileSync('dist-single/index.html', html);
-console.log('dist-single/index.html', (fs.statSync('dist-single/index.html').size / 1024).toFixed(0) + ' KB');
+const outFile = `dist-single/${page}.html`;
+fs.writeFileSync(outFile, html);
+console.log(outFile, (fs.statSync(outFile).size / 1024).toFixed(0) + ' KB');
