@@ -36,6 +36,11 @@ The homepage was rebuilt to be more cinematic; inner pages picked up the same da
 - Each industry now has its own page at `/industries/<slug>` (six pages) — problems, modules, how the work flows, integrations, services involved, FAQ (with `FAQPage` JSON-LD) and the enquiry form. Content is in `src/data/industryPages.ts`; it describes the kind of system built and claims no clients or numbers.
 - `node scripts/offline.mjs` (after a build) writes `dist-offline/`: all 23 pages with relative links and inlined scripts, so the site opens by double-clicking `index.html` with every link working. Use `dist/` for hosting, `dist-offline/` only for reviewing locally.
 
+## Clients and Director (Dec 2026)
+
+- **Our clients** section on Home and About lists nine current clients by name (`clients` in `src/data/site.ts`). Add or remove a name there and both pages update.
+- **A word from our Director** on Home and About, plus the Director's bio and credentials on About, come from `site.founder` in `src/data/site.ts` (`message`, `bio`, `credentials`). Title is now "Director".
+
 ## Commands
 
 ```bash
@@ -74,7 +79,7 @@ Form fields: name, work email, company (optional), need, budget range (optional)
 Anything marked with a dashed amber outline (`class="needs-approval"`) is a placeholder. The previous site carried claims that could not be verified (50+ products, 12+ industries, case-study percentages, anonymous testimonials) — these were **removed**, not restyled. To publish:
 
 1. **Work / case studies** (`src/pages/work.astro`) — client names, screenshots, verified outcomes. Page is `noindex` until done.
-2. **About** — founder bio, founding year, team size, CIN/GSTIN.
+2. **About** — founding year, team size, CIN/GSTIN; Director's photo. (Bio and message are in; the message was drafted for the Director to edit.)
 3. **Contact** — street address, business hours.
 4. **Footer** — LinkedIn / Instagram / X URLs in `src/data/site.ts` (`social`).
 5. **Insights** — first articles; page is `noindex` until one is published.

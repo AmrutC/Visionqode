@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Clients from '../components/Clients.astro';
+import DirectorNote from '../components/DirectorNote.astro';
 import Cta from '../components/Cta.astro';
 import { site, process, platforms, stack } from '../data/site';
 const crumbs = [{ name: 'About', href: '/about' }];
@@ -32,7 +34,8 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
         <p class="label-s text-muted">Leadership</p>
         <h2 class="display-l">{site.founder.name}</h2>
         <p class="heading-s text-secondary">{site.founder.role}</p>
-        <p class="body-m text-secondary needs-approval">Short founder bio — background, years in software, the industries worked in — to be supplied and approved.</p>
+        {site.founder.bio.map((b) => <p class="body-m text-secondary">{b}</p>)}
+        <ul role="list" class="lead__creds label-s">{site.founder.credentials.map((c) => <li>{c}</li>)}</ul>
         <ul role="list" class="lead__contact label-m">
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={site.phoneHref}>{site.phone}</a></li>
@@ -41,13 +44,17 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
       <div class="lead__facts reveal" data-stagger>
         <div><dt class="label-s text-muted">Company</dt><dd class="heading-s">{site.legalName}</dd></div>
         <div><dt class="label-s text-muted">Headquarters</dt><dd class="heading-s">{site.address.locality}, {site.address.region}, {site.address.countryName}</dd></div>
-        <div><dt class="label-s text-muted">Clients</dt><dd class="heading-s">Across India, with international engagements delivered remotely</dd></div>
+        <div><dt class="label-s text-muted">Clients</dt><dd class="heading-s"><a href="#clients">Nine active clients</a> in container, repair and logistics operations</dd></div>
         <div class="needs-approval"><dt class="label-s text-muted">Founded</dt><dd class="heading-s">Year to be confirmed</dd></div>
         <div class="needs-approval"><dt class="label-s text-muted">Team</dt><dd class="heading-s">Size and disciplines to be confirmed</dd></div>
         <div class="needs-approval"><dt class="label-s text-muted">Registration</dt><dd class="heading-s">CIN / GSTIN to be added</dd></div>
       </div>
     </div>
   </section>
+
+  <Clients />
+
+  <DirectorNote details={false} />
 
   <section class="section section--surface">
     <div class="container">
@@ -77,6 +84,9 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
   @media (min-width: 900px) { .lead { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-9); } }
   .band { background: var(--grad-navy); }
   .lead__card { display: grid; gap: var(--space-3); padding: var(--space-6); border: 1px solid var(--border-default); border-radius: var(--radius-md); align-content: start; background: rgba(255,255,255,.06); }
+  .lead__creds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-2); }
+  .lead__creds li { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.82); }
+  .lead__facts a { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }
   .lead__contact { display: grid; gap: 6px; margin-top: var(--space-3); }
   .lead__contact a { color: var(--text-accent); }
   .lead__facts { display: grid; gap: var(--space-5); grid-template-columns: 1fr 1fr; align-content: start; }

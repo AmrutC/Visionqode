@@ -10,7 +10,21 @@ export const site = {
   url: 'https://www.visionqode.com',
   description:
     'Visionqode is a technology and digital innovation company in Navi Mumbai that designs and engineers ERPs, business automation, AI systems, websites and mobile apps for growing companies across India.',
-  founder: { name: 'Roshan Patil', role: 'CEO & Managing Director' },
+  founder: {
+    name: 'Roshan Patil', role: 'Director',
+    // From the director's own CV. Employers are deliberately not named.
+    bio: [
+      'Roshan has spent more than nine years building business software, most of it for container yards and transport operators: yard and gate systems, repair estimates and EDI for shipping lines, transport management with LR, diesel and FASTag tracking, and seal and stock management.',
+      'He works hands-on across ASP.NET MVC, C#, SQL Server and Azure, and leads every Visionqode engagement from the first conversation to go-live.',
+    ],
+    // Director's message — drafted for approval; edit freely, it is published under his name.
+    message: [
+      'I started Visionqode after years of building software inside container yards and transport offices. I saw the same thing everywhere: good people losing hours to registers, spreadsheets and typing the same invoice twice.',
+      'So we build the way I would want it built for my own business. We sit with the people who do the work, we write down exactly what you will get before you commit, and the code is yours when we finish.',
+      'If something in your operation is slower than it should be, call me. The first conversation is with me, not a sales team.',
+    ],
+    credentials: ['B.E. Computer Science & Engineering, Mumbai University', 'PGDM, IT Project Management', 'PMP certified'],
+  },
   phone: '+91 75062 25569',
   phoneHref: 'tel:+917506225569',
   whatsapp: 'https://wa.me/917506225569',
@@ -64,3 +78,16 @@ export const homeFaqs = [
 ];
 
 export const budgetBands = ['Under ₹2 lakh', '₹2–5 lakh', '₹5–15 lakh', '₹15–50 lakh', 'Above ₹50 lakh', 'Not sure yet'];
+
+/** Current clients, as confirmed by the director (Dec 2026). Names only — no logos or results claimed. */
+export const clients = [
+  'VT Enterprises',
+  'Hazira Container Yard LLP',
+  'Startex Container Services LLP',
+  'Coolcare Container Solution',
+  'Secure Marine Services (OPC) Private Limited',
+  'AB Container Engineering Services Private Limited',
+  'Sri Sai Logistics and Shipping',
+  'Sree Srinivasa Refcon Private Limited',
+  'Postman Logistics Private Limited',
+];

@@ -1,0 +1,36 @@
+---
+import { clients } from '../data/site';
+interface Props { tone?: 'white' | 'milk'; }
+const { tone = 'white' } = Astro.props;
+const skip = new Set(['and', 'private', 'limited', 'llp', '(opc)']);
+const mono = (n: string) => n.split(/\s+/).filter((w) => !skip.has(w.toLowerCase())).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const short = (n: string) => n.replace(/\s+(\(OPC\)\s+)?Private Limited$/i, '').replace(/\s+LLP$/i, '');
+const suffix = (n: string) => (n.match(/((\(OPC\)\s+)?Private Limited|LLP)$/i) || [''])[0];
+---
+<section class:list={['section', 'clients', tone === 'milk' && 'section--milk']} id="clients" aria-labelledby="clients-title">
+  <div class="container">
+    <div class="section-head clients__head">
+      <p class="eyebrow dot-blue reveal">Our clients</p>
+      <h2 id="clients-title" class="display-xl reveal-clip">The companies we work with today</h2>
+      <p class="body-l text-secondary measure reveal">Container yards, repair and engineering firms, and logistics operators who run part of their day on what we build.</p>
+    </div>
+    <ul role="list" class="clients__grid" data-stagger="3">
+      {clients.map((c) => (
+        <li class="client card">
+          <span class="client__mono" aria-hidden="true">{mono(c)}</span>
+          <span class="client__name"><strong class="heading-s">{short(c)}</strong>{suffix(c) && <span class="label-s text-muted">{suffix(c)}</span>}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .clients__grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 640px) { .clients__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .clients__grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-5); } }
+  .client { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: center; padding: var(--space-5); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base); }
+  .client:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .client__mono { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--grad-navy); color: var(--gold-600); font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: .02em; }
+  .client__name { display: grid; gap: 2px; min-width: 0; }
+  .client__name strong { font-weight: 600; text-wrap: balance; }
+</style>

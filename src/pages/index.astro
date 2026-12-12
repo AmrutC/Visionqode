@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import IndustryVignette from '../components/IndustryVignette.astro';
 import KpiBoard from '../components/KpiBoard.astro';
+import Clients from '../components/Clients.astro';
+import DirectorNote from '../components/DirectorNote.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
@@ -106,6 +108,8 @@ const terms = [
   </section>
 
   <!-- PROBLEMS -->
+  <Clients />
+
   <section class="section section--milk" id="solutions" aria-labelledby="solutions-title">
     <div class="container">
       <div class="section-head">
@@ -241,6 +245,8 @@ const terms = [
       </div>
     </div>
   </section>
+
+  <DirectorNote />
 
   <Faq items={homeFaqs} intro="Short, honest answers to the questions we hear in first conversations." />
   <Cta />
