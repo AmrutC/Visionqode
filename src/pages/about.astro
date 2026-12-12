@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import Clients from '../components/Clients.astro';
 import DirectorNote from '../components/DirectorNote.astro';
 import Cta from '../components/Cta.astro';
-import { site, process, platforms, stack } from '../data/site';
+import { site, img, process, platforms, stack } from '../data/site';
 const crumbs = [{ name: 'About', href: '/about' }];
 const principles = [
   { title: 'Passes your IT review', text: 'Security-first architecture, role-based access, audit trails and processes that would pass a client\'s IT review — built in from the first module, not added for the last one.' },
@@ -31,7 +31,7 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
   <section class="section band" data-theme="navy">
     <div class="container lead">
       <div class="lead__card reveal">
-        <img class="lead__photo" src="/director.webp" alt={`${site.founder.name}, ${site.founder.role} of ${site.legalName}`} width="472" height="590" loading="lazy" decoding="async" />
+        <img class="lead__photo" src={img('director.webp')} alt={`${site.founder.name}, ${site.founder.role} of ${site.legalName}`} width="472" height="590" loading="lazy" decoding="async" />
         <p class="label-s text-muted">Leadership</p>
         <h2 class="display-l">{site.founder.name}</h2>
         <p class="heading-s text-secondary">{site.founder.role}</p>

@@ -92,3 +92,11 @@ export const clients = [
   'Sri Sai Logistics and Shipping',
   'Postman Logistics Private Limited',
 ];
+
+/**
+ * Where photos are served from. '' = the site's own files (public/).
+ * Once the Images/Website folder is uploaded, set this to
+ * 'https://visionqode.com/Images/Website' and rebuild — every photo then loads from the server.
+ */
+export const imageBase = '';
+export const img = (file: string) => `${imageBase}/${file}`;

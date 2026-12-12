@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, img } from '../data/site';
 import Icon from './Icon.astro';
 interface Props { details?: boolean; }
 const { details = true } = Astro.props;
@@ -15,13 +15,13 @@ const f = site.founder;
         {f.message.map((m, i) => <p class={i === 0 ? 'dnote__lead' : 'body-l'}>{m}</p>)}
       </blockquote>
       <figcaption class="dnote__sign reveal">
-        <img class="dnote__avatar" src="/director.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
+        <img class="dnote__avatar" src={img('director.webp')} alt="" width="56" height="56" loading="lazy" decoding="async" />
         <span><strong class="heading-s">{f.name}</strong><span class="body-s text-secondary">{f.role}, {site.legalName}</span></span>
       </figcaption>
     </figure>
     {details && (
       <aside class="dnote__card reveal" aria-label={`About ${f.name}`}>
-        <img class="dnote__photo" src="/director.webp" alt={`${f.name}, ${f.role} of ${site.legalName}`} width="472" height="590" loading="lazy" decoding="async" />
+        <img class="dnote__photo" src={img('director.webp')} alt={`${f.name}, ${f.role} of ${site.legalName}`} width="472" height="590" loading="lazy" decoding="async" />
         <p class="label-s text-muted">About the Director</p>
         <h3 class="heading-m">{f.name}</h3>
         <p class="body-s text-secondary">{f.bio[0]}</p>
