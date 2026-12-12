@@ -14,7 +14,7 @@ export const site = {
     name: 'Roshan Patil', role: 'Director',
     // From the director's own CV (past roles; he is now full-time Director of Visionqode). Past employers are not named.
     bio: [
-      'Roshan has spent more than nine years building business software, most of it for container yards and transport operators: yard and gate systems, repair estimates and EDI for shipping lines, transport management with LR, diesel and FASTag tracking, and seal and stock management.',
+      'Roshan has spent more than eleven years building business software, most of it for container yards and transport operators: yard and gate systems, repair estimates and EDI for shipping lines, transport management with LR, diesel and FASTag tracking, and seal and stock management.',
       'Today he runs Visionqode full-time as its Director. He works hands-on across ASP.NET MVC, C#, SQL Server and Azure, and leads every engagement from the first conversation to go-live.',
     ],
     // Director's message — drafted for approval; edit freely, it is published under his name.
