@@ -82,13 +82,13 @@ export const budgetBands = ['Under ₹2 lakh', '₹2–5 lakh', '₹5–15 lakh'
 
 /** Current clients, as confirmed by the director (Dec 2026). Names only — no logos or results claimed. */
 export const clients = [
-  'VT Enterprises',
-  'Hazira Container Yard LLP',
   'Startex Container Services LLP',
+  'Sree Srinivasa Refcon Private Limited',
+  'Hazira Container Yard LLP',
+  'VT Enterprises',
   'Coolcare Container Solution',
   'Secure Marine Services (OPC) Private Limited',
   'AB Container Engineering Services Private Limited',
   'Sri Sai Logistics and Shipping',
-  'Sree Srinivasa Refcon Private Limited',
   'Postman Logistics Private Limited',
 ];
