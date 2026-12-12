@@ -98,5 +98,5 @@ export const clients = [
  * Once the Images/Website folder is uploaded, set this to
  * 'https://visionqode.com/Images/Website' and rebuild — every photo then loads from the server.
  */
-export const imageBase = '';
+export const imageBase = 'https://visionqode.com/Images/Website';
 export const img = (file: string) => `${imageBase}/${file}`;
