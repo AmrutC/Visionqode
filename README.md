@@ -38,7 +38,7 @@ The homepage was rebuilt to be more cinematic; inner pages picked up the same da
 
 ## Clients and Director (Dec 2026)
 
-- **Our clients** section on Home and About lists nine current clients by name (`clients` in `src/data/site.ts`). Add or remove a name there and both pages update.
+- **Clients page** (`/clients`, in the main menu) and the **Our clients** section on Home and About list nine current clients by name (`clients` in `src/data/site.ts`). Add or remove a name there and both pages update.
 - **A word from our Director** on Home and About, plus the Director's bio and credentials on About, come from `site.founder` in `src/data/site.ts` (`message`, `bio`, `credentials`). Title is now "Director".
 
 ## Commands

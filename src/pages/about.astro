@@ -45,7 +45,7 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
       <div class="lead__facts reveal" data-stagger>
         <div><dt class="label-s text-muted">Company</dt><dd class="heading-s">{site.legalName}</dd></div>
         <div><dt class="label-s text-muted">Headquarters</dt><dd class="heading-s">{site.address.locality}, {site.address.region}, {site.address.countryName}</dd></div>
-        <div><dt class="label-s text-muted">Clients</dt><dd class="heading-s"><a href="#clients">Nine active clients</a> in container, repair and logistics operations</dd></div>
+        <div><dt class="label-s text-muted">Clients</dt><dd class="heading-s"><a href="/clients">Nine active clients</a> in container, repair and logistics operations</dd></div>
         <div class="needs-approval"><dt class="label-s text-muted">Founded</dt><dd class="heading-s">Year to be confirmed</dd></div>
         <div class="needs-approval"><dt class="label-s text-muted">Team</dt><dd class="heading-s">Size and disciplines to be confirmed</dd></div>
         <div class="needs-approval"><dt class="label-s text-muted">Registration</dt><dd class="heading-s">CIN / GSTIN to be added</dd></div>
@@ -53,7 +53,7 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
     </div>
   </section>
 
-  <Clients />
+  <Clients link />
 
   <DirectorNote details={false} />
 

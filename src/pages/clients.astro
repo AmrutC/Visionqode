@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Clients from '../components/Clients.astro';
+import DirectorNote from '../components/DirectorNote.astro';
+import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+import { site, clients } from '../data/site';
+const crumbs = [{ name: 'Clients', href: '/clients' }];
+const work = [
+  { icon: 'truck', title: 'Yard and gate operations', text: 'Gate-in and gate-out, container inventory, survey and repair estimates, storage and handling charges.', href: '/industries/logistics' },
+  { icon: 'plug', title: 'Shipping-line and accounts integration', text: 'EDI messages to shipping lines, Tally posting and e-invoicing, so nothing is typed twice.', href: '/services/api-integration' },
+  { icon: 'layers', title: 'Transport, seals and stock', text: 'Trip and LR management, seal tracking, and parts, asset and service management for container repair.', href: '/services/custom-software-erp' },
+];
+const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Visionqode clients', url: `${site.url}/clients`, about: { '@id': `${site.url}/#organization` } };
+---
+<Base title="Our Clients — Container Yards, Repair & Logistics Operators | Visionqode" description={`The companies Visionqode works with today: ${clients.slice(0, 4).join(', ')} and more — container yards, repair and engineering firms, and logistics operators.`} breadcrumbs={crumbs} jsonLd={[ld]}>
+  <PageHeader title="Our clients" lede="Container yards, repair and engineering firms, and logistics operators. These are the companies we work with today." crumbs={crumbs} eyebrow="Clients" />
+  <Clients heading="The companies we work with today" intro="Listed by their registered names." />
+  <section class="section section--milk" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow dot-blue reveal">The work</p><h2 id="work-title" class="display-xl reveal-clip">What we build for operations like theirs</h2></div>
+      <div class="work" data-stagger>
+        {work.map((w) => (
+          <a class="work__item card" href={w.href}>
+            <span class="tile tile--blue"><Icon name={w.icon as any} /></span>
+            <h3 class="heading-m">{w.title}</h3>
+            <p class="body-m text-secondary">{w.text}</p>
+            <span class="label-m work__more">See how it works <Icon name="arrowUp" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <DirectorNote />
+  <Cta title="Want your company on this page?" text="Tell us how your operation runs today. The first conversation is free and is with our Director." />
+</Base>
+<style>
+  .work { display: grid; gap: var(--space-5); }
+  @media (min-width: 900px) { .work { grid-template-columns: repeat(3, 1fr); } }
+  .work__item { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); color: inherit; }
+  .work__more { display: inline-flex; align-items: center; gap: 6px; color: var(--text-accent); margin-top: var(--space-2); }
+</style>
